@@ -18,6 +18,59 @@ end );
 
 #############################################################################
 ##
+#F  PerfGrpWords(<data>,<gens>)  relators and subgroup generators
+##
+##  For the presentation <data> (the first entry of a library entry of type
+##  1) returns `[rels,subs]` as words in <gens>, elements of a free group:
+##  the relators, and for each subgroup used to build the permutation
+##  representation the list of its generators.
+##
+##  <data>[3] is a list of strings: the first holds the relators, each
+##  further one the generators of one subgroup, as words separated by single
+##  spaces. The letter `a` stands for the first generator, `b` for the
+##  second and so on, whatever the generator names in <data>[2] are; upper
+##  case stands for the inverse.
+##
+##  Data files in the older format, such as those from extraperfect, have a
+##  function instead, which is called with <gens>.
+##
+BindGlobal( "PERFGRP_LETTERS", function()
+local tbl,i;
+  # IntChar of a letter -> its generator number, negative for upper case
+  tbl:=ListWithIdenticalEntries(IntChar('z'),0);
+  for i in [1..26] do
+    tbl[IntChar('a')+i-1]:=i;
+    tbl[IntChar('A')+i-1]:=-i;
+  od;
+  return Immutable(tbl);
+end() );
+
+BindGlobal( "PerfGrpWords", function(data,gens)
+local pos,fam,toword;
+  if IsFunction(data[3]) then
+    return CallFuncList(data[3],gens);
+  fi;
+
+  pos:=List(gens,LetterRepAssocWord);
+  if ForAll(pos,w->Length(w)=1) then
+    # each of gens is a generator of the free group or its inverse:
+    # translate letters to the letter representation of the result
+    pos:=List(pos,w->w[1]);
+    fam:=FamilyObj(gens[1]);
+    toword:=w->AssocWordByLetterRep(fam,
+      List(PERFGRP_LETTERS{List(w,IntChar)},i->SignInt(i)*pos[AbsInt(i)]));
+  else
+    toword:=w->Product(PERFGRP_LETTERS{List(w,IntChar)},
+      i->gens[AbsInt(i)]^SignInt(i),One(gens[1]));
+  fi;
+
+  return [List(SplitString(data[3][1]," "),toword),
+          List(data[3]{[2..Length(data[3])]},
+               s->List(SplitString(s," "),toword))];
+end );
+
+#############################################################################
+##
 #F  PerfGrpLoad(<size>)  force loading of secondary files, return index
 ##
 InstallGlobalFunction( PerfGrpLoad, function(sz)
@@ -163,8 +216,8 @@ local source,orbsize,nargs,grp1,grp2,names1,names2,names,F,fgens,
   gens2 := fgens{[ngens1+1..Length(names)]};
 
   # get relators and subgroup words
-  words1:=CallFuncList(grp1[1][3],gens1);
-  words2:=CallFuncList(grp2[1][3],gens2);
+  words1:=PerfGrpWords(grp1[1],gens1);
+  words2:=PerfGrpWords(grp2[1],gens2);
 
   # common relations
   rels:=Concatenation(words1[1],words2[1]);
@@ -257,9 +310,9 @@ local source,grp1,grp2,grp0,ngens0,ngens1,ngens2,gens0,gens1,gens2,nrels0,
   gens2:=Concatenation(gens0,gens2);
 
   # get relators
-  rels0:=CallFuncList(grp0[1][3],gens0)[1];
-  rels1:=CallFuncList(grp1[1][3],gens1)[1];
-  rels2:=CallFuncList(grp2[1][3],gens2)[1];
+  rels0:=PerfGrpWords(grp0[1],gens0)[1];
+  rels1:=PerfGrpWords(grp1[1],gens1)[1];
+  rels2:=PerfGrpWords(grp2[1],gens2)[1];
 
   # construct defining relators for G.
   nrels0:=Length(rels0);
@@ -270,8 +323,8 @@ local source,grp1,grp2,grp0,ngens0,ngens1,ngens2,gens0,gens1,gens2,nrels0,
     gens1[i] := One(F);
     gens2[i] := One(F);
   od;
-  rels1:=CallFuncList(grp1[1][3],gens1)[1];
-  rels2:=CallFuncList(grp2[1][3],gens2)[1];
+  rels1:=PerfGrpWords(grp1[1],gens1)[1];
+  rels2:=PerfGrpWords(grp2[1],gens2)[1];
 
   for i in [ 1 .. nrels0 ] do
     Add(rels,rels0[i]*rels1[i]*rels2[i]);
@@ -295,7 +348,7 @@ local G,n;
   if n=1 then
     G:=FreeGroup(List(l[1][2],i->[i]));
     G:=Concatenation([G,GeneratorsOfGroup(G)],
-                     CallFuncList(l[1][3],GeneratorsOfGroup(G)));
+                     PerfGrpWords(l[1],GeneratorsOfGroup(G)));
   elif n in [2,3] then
     G:=PerfectCentralProduct(l);
   elif n=4 then
@@ -338,7 +391,7 @@ local G,i,j,g1,g2,gl,e1,e2,free,gens,rels,subs,pgens,deg,ind,ct,fp,extend,num;
     free:=FreeGroup(gl);
     gens:= GeneratorsOfGroup(free);
     num:=Length(l[1][2]);
-    rels:=CallFuncList(l[1][3],gens{[1..num]});
+    rels:=PerfGrpWords(l[1],gens{[1..num]});
     subs:=rels[2];
     rels:=rels[1];
     if extend<>false then
