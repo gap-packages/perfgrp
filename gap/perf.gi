@@ -23,7 +23,14 @@ end );
 InstallGlobalFunction( PerfGrpLoad, function(sz)
 local p,pos,name,file;
   if PERFRec=fail then
-    Read(PerfGrpDataFile("perf0.grp"));
+    file:=PerfGrpDataFile("perf0.grp");
+    if file=fail then
+      # e.g. a distribution ships the data separately and did not install it
+      ErrorNoReturn("the installation of the PerfGrp package is incomplete: ",
+        "its data file\nperf0.grp is missing from the directory\n  ",
+        Filename(Directory(GAPInfo.PackagesLoaded.perfgrp[1]), "data"));
+    fi;
+    Read(file);
   fi;
   # get the index
   pos:=PositionSet(PERFRec.sizes,sz);
