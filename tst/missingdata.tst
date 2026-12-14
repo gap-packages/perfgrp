@@ -1,6 +1,7 @@
 # If the data directory was missing, e.g. because a distribution ships it
 # separately and did not install it, PerfGrpLoad ran into Read(fail)
 #@local saved, entry
+#@if not PERFGRP_PROVIDED_BY_GAP
 gap> START_TEST("missingdata.tst");
 
 # point the package at a directory without data, as in a fresh session
@@ -19,7 +20,7 @@ perf0.grp is missing from the directory
   /nonexistent/perfgrp/data
 
 # subgroup lattices of nonsolvable groups use the library too
-gap> MaximalSubgroupClassReps(PSL(2, 8));
+gap> RepresentativesPerfectSubgroups(PSL(2, 8));
 Error, the installation of the PerfGrp package is incomplete: its data file
 perf0.grp is missing from the directory
   /nonexistent/perfgrp/data
@@ -28,3 +29,4 @@ perf0.grp is missing from the directory
 gap> GAPInfo.PackagesLoaded.perfgrp:= saved[1];;
 gap> PERFRec:= saved[2];;
 gap> STOP_TEST("missingdata.tst");
+#@fi
