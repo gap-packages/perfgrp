@@ -124,6 +124,18 @@ gap> ForAll(RelatorsOfFpGroup(G),
 >      r -> IsOne(MappedWord(r, FreeGeneratorsOfFpGroup(G), GeneratorsOfGroup(P))));
 true
 
+# the first and last group of the two orders GAP 4.16 and earlier lack
+#@if not PERFGRP_PROVIDED_BY_GAP
+gap> G:=PerfectGroup(1376256, 1);
+PG1376256.1
+gap> Size(G);
+1376256
+gap> G:=PerfectGroup(1966080, 7344);
+PG1966080.7344
+gap> Size(G);
+1966080
+#@fi
+
 #
 # words stored as strings: free generators, permuted inverses, and the
 # identity among the generators, as PerfectSubdirectProduct passes them;

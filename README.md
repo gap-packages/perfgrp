@@ -45,13 +45,6 @@ already provides everything it contains, so nothing is read. This is mainly
 done to simplify the transition from the old bundled data library to the
 new package.
 
-For reasons of size, the data for the orders 1376256 and 1966080 is not
-shipped with this package. If you need those groups, fetch `perf27.grp`
-respectively `perf33.grp` from <https://github.com/hulpke/extraperfect> and
-put them into the `data` subdirectory. GAP tells you which file it wants if
-you ask for a group it does not have; see the section "Data Not Distributed
-with the Package" in the manual.
-
 
 ## Contact
 

@@ -31,7 +31,7 @@ end );
 ##  second and so on, whatever the generator names in <data>[2] are; upper
 ##  case stands for the inverse.
 ##
-##  Data files in the older format, such as those from extraperfect, have a
+##  Data files in the older format, such as perf1.grp to perf12.grp, have a
 ##  function instead, which is called with <gens>.
 ##
 BindGlobal( "PERFGRP_LETTERS", function()
@@ -102,18 +102,9 @@ local p,pos,name,file;
   fi;
   name:=Concatenation("perf",String(p),".grp");
   file:=PerfGrpDataFile(name);
-  while file = fail do
-    Error("\n\n",
-    "For reasons of size, the perfect groups library for orders >10^6 is\n",
-    "not distributed fully by default. To access the group requested, get\n",
-    "the file ",name," from\n",
-    "https://github.com/hulpke/extraperfect\n",
-    "and put it in the `data` subdirectory of the `perfgrp` package. Then",
-    " type \n\nreturn;\n\n",
-    "to continue in this GAP session ",
-    "(which will read in the file).\n\n\n");
-    file:=PerfGrpDataFile(name);
-  od;
+  if file = fail then
+    Error("the data file ",name," of the perfgrp package is missing");
+  fi;
   Read(file);
   return pos;
 end );
