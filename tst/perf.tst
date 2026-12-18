@@ -116,6 +116,30 @@ A5 # 2^4 3^4 [1]
 gap> PerfectGroup(IsPermGroup, 48000, 1);
 A5 # 2^5 5^2 [1]
 
+# a subdirect product as fp group: its relators hold in the perm group
+gap> G:=PerfectGroup(IsFpGroup, 48000, 1);
+A5 # 2^5 5^2 [1]
+gap> P:=PerfectGroup(IsPermGroup, 48000, 1);;
+gap> ForAll(RelatorsOfFpGroup(G),
+>      r -> IsOne(MappedWord(r, FreeGeneratorsOfFpGroup(G), GeneratorsOfGroup(P))));
+true
+
+#
+# words stored as strings: free generators, permuted inverses, and the
+# identity among the generators, as PerfectSubdirectProduct passes them;
+# GAP versions that ship their own copy of the library lack PerfGrpWords
+#
+#@if not PERFGRP_PROVIDED_BY_GAP
+gap> F:=FreeGroup("x","y");; x:=F.1;; y:=F.2;;
+gap> data:=[1,"ab",["aaB abAB",""],[1]];;
+gap> PerfGrpWords(data, [x,y]);
+[ [ x^2*y^-1, x*y*x^-1*y^-1 ], [ [  ] ] ]
+gap> PerfGrpWords(data, [y^-1,x]);
+[ [ y^-2*x^-1, y^-1*x*y*x^-1 ], [ [  ] ] ]
+gap> PerfGrpWords(data, [One(F),y]);
+[ [ y^-1, <identity ...> ], [ [  ] ] ]
+#@fi
+
 #
 # alternate constructors
 #
