@@ -107,6 +107,7 @@ Dependencies := rec(
   GAP := ">= 4.15",
   NeededOtherPackages := [],
   SuggestedOtherPackages := [],
+  TestPackages := [ [ "AtlasRep", ">= 2.1" ], [ "SmallGrp", ">= 1.0" ] ],
   ExternalConditions := [],
 ),
 
