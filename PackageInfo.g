@@ -1,151 +1,103 @@
 #############################################################################
-##
-##  PackageInfo.g for the package `PerfGrp'
+##  
+##  Demo PackageInfo.g for the GitHubPagesForGAP
 ##
 
 SetPackageInfo( rec(
 
-PackageName := "PerfGrp",
-Subtitle := "GAP Library of Finite Perfect Groups",
-Version := "1.0.0",
-Date := "11/08/2026", # dd/mm/yyyy format
-License := "GPL-2.0-or-later",
+PackageName := "GitHubPagesForGAP",
 
-PackageWWWHome :=
-  Concatenation( "https://gap-packages.github.io/",
-      LowercaseString( ~.PackageName ), "/" ),
-
-SourceRepository := rec(
-    Type := "git",
-    URL := Concatenation( "https://github.com/gap-packages/", LowercaseString( ~.PackageName ) ),
-),
-IssueTrackerURL := Concatenation( ~.SourceRepository.URL, "/issues" ),
-
-ArchiveURL      := Concatenation( ~.SourceRepository.URL,
-                                 "/releases/download/v", ~.Version,
-                                 "/", LowercaseString( ~.PackageName ), "-", ~.Version ),
-
-ArchiveFormats := ".tar.gz",
+Subtitle := "A GitHub Pages generator for GAP packages",
+Version := "0.4",
+Date := "10/04/2025", # dd/mm/yyyy format
+License := "0BSD",
 
 Persons := [
   rec(
-    LastName      := "Hulpke",
-    FirstNames    := "Alexander",
+    LastName      := "Horn",
+    FirstNames    := "Max",
     IsAuthor      := true,
     IsMaintainer  := true,
-    Email         := "hulpke@math.colostate.edu",
-    WWWHome       := "https://www.math.colostate.edu/~hulpke/",
-    GitHubUsername := "hulpke",
-    PostalAddress := Concatenation( [
-                     "Department of Mathematics\n",
-                     "Colorado State University\n",
-                     "1874 Campus Delivery\n",
-                     "Fort Collins, CO 80523-1874\n",
-                     "USA" ] ),
-    Place         := "Fort Collins, CO",
-    Institution   := "Colorado State University",
+    Email         := "mhorn@rptu.de",
+    WWWHome       := "https://www.quendi.de/math",
+    GitHubUsername:= "fingolfin",
+    PostalAddress := Concatenation(
+                       "Fachbereich Mathematik\n",
+                       "RPTU Kaiserslautern-Landau\n",
+                       "Gottlieb-Daimler-Straße 48\n",
+                       "67663 Kaiserslautern\n",
+                       "Germany" ),
+    Place         := "Kaiserslautern, Germany",
+    Institution   := "RPTU Kaiserslautern-Landau"
   ),
+
   rec(
-    LastName      := "Holt",
-    FirstNames    := "Derek F.",
+    LastName      := "Thor",
+    FirstNames    := "A. U.",
     IsAuthor      := true,
     IsMaintainer  := false,
-    Email         := "D.F.Holt@warwick.ac.uk",
-    WWWHome       := "https://homepages.warwick.ac.uk/~mareg/",
-    Place         := "Coventry",
-    Institution   := "University of Warwick",
+    #Email         := "author@example.com",
   ),
+
   rec(
-    LastName      := "Plesken",
-    FirstNames    := "Wilhelm",
-    IsAuthor      := true,
-    IsMaintainer  := false,
-    Place         := "Aachen",
-    Institution   := "RWTH Aachen",
-  ),
-  rec(
-    LastName      := "Felsch",
-    FirstNames    := "Volkmar",
-    IsAuthor      := true,
-    IsMaintainer  := false,
-    Place         := "Aachen",
-    Institution   := "RWTH Aachen",
-  ),
-  rec(
+    LastName      := "Itor",
+    FirstNames    := "Jan",
     IsAuthor      := false,
     IsMaintainer  := true,
-    LastName      := "GAP Team",
-    FirstNames    := "The",
-    Email         := "support@gap-system.org",
-    WWWHome       := "https://www.gap-system.org",
+    #Email         := "janitor@example.com",
   ),
 ],
 
-Status := "deposited",
+Status := "other",
 
-README_URL :=
-  Concatenation( ~.PackageWWWHome, "README.md" ),
-PackageInfoURL :=
-  Concatenation( ~.PackageWWWHome, "PackageInfo.g" ),
+# The following are not strictly necessary in your own PackageInfo.g
+# (in the sense that update.g only looks at the usual fields
+# like PackageWWWHome, ArchiveURL etc.). But they are convenient
+# if you use exactly the scheme for your package website that we propose.
+GithubUser := "gap-system",
+GithubRepository := ~.PackageName,
+GithubWWW := Concatenation("https://github.com/", ~.GithubUser, "/", ~.GithubRepository),
 
-AbstractHTML :=
-  "The <span class=\"pkgname\">PerfGrp</span> package provides the library \
-  of finite perfect groups, which contains, up to isomorphism, all perfect \
-  groups of order less than 2 000 000, as well as functionality for \
-  determining the perfect subgroups of a finite group.",
+PackageWWWHome := Concatenation("https://", ~.GithubUser, ".github.io/", ~.GithubRepository, "/"),
+README_URL     := Concatenation( ~.PackageWWWHome, "README.md" ),
+PackageInfoURL := Concatenation( ~.PackageWWWHome, "PackageInfo.g" ),
+# The following assumes you are using the Github releases system. If not, adjust
+# it accordingly.
+ArchiveURL     := Concatenation(~.GithubWWW,
+                    "/releases/download/v", ~.Version, "/",
+                    ~.GithubRepository, "-", ~.Version),
+
+ArchiveFormats := ".tar.gz .tar.bz2",
+
+AbstractHTML := 
+  "This is a pseudo package that contains no actual\
+  <span class=\"pkgname\">GAP</span> code. Instead, it is a template for other\
+  GAP packages that allows to quickly setup GitHub Pages.",
 
 PackageDoc := rec(
-  BookName  := "perfgrp",
+  BookName  := "GitHubPagesForGAP",
   ArchiveURLSubset := ["doc"],
-  HTMLStart := "doc/chap0_mj.html",
+  HTMLStart := "doc/chap0.html",
   PDFFile   := "doc/manual.pdf",
   SixFile   := "doc/manual.six",
-  LongTitle := "GAP Library of Finite Perfect Groups",
+  LongTitle := "A GitHub Pages generator for GAP packages",
 ),
 
+# The following dependencies are fake and for testing / demo purposes
 Dependencies := rec(
-  GAP := ">= 4.15",
-  NeededOtherPackages := [],
-  SuggestedOtherPackages := [],
-  ExternalConditions := [],
+  GAP := ">=4.8.1",
+  NeededOtherPackages := [
+    ["GAPDoc", ">= 1.2"],
+    ["IO", ">= 4.1"],
+  ],
+  SuggestedOtherPackages := [["orb", ">= 4.2"]],
+  ExternalConditions := []
 ),
 
 AvailabilityTest := ReturnTrue,
 
-TestFile := "tst/testall.g",
-
-Keywords := ["perfect group", "group library"],
-
-AutoDoc := rec(
-    TitlePage := rec(
-        Copyright := """
-&copyright; 1989-2026 by the authors.<P/>
-
-This package is free software; you can redistribute it and/or modify it under
-the terms of the <URL Text="GNU General Public License">
-https://www.fsf.org/licenses/gpl.html</URL> as published by the Free Software
-Foundation; either version 2 of the License, or (at your option) any later
-version.
-""",
-        Abstract := """
-The <Package>PerfGrp</Package> package provides the &GAP; library of finite
-perfect groups, and functionality for determining the perfect subgroups of a
-finite group.
-""",
-    ),
-    entities := rec(
-        VERSION := ~.Version,
-        RELEASEDATE := function(date)
-          local day, month, year, allMonths;
-          day := Int(date{[1,2]});
-          month := Int(date{[4,5]});
-          year := Int(date{[7..10]});
-          allMonths := [ "January", "February", "March", "April", "May", "June", "July",
-                         "August", "September", "October", "November", "December"];
-          return Concatenation(String(day)," ", allMonths[month], " ", String(year));
-        end(~.Date),
-        RELEASEYEAR := ~.Date{[7..10]},
-    ),
-),
+Keywords := ["GitHub Pages", "GAP"]
 
 ));
+
+
