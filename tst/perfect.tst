@@ -3,6 +3,10 @@
 ##  Test for cohomology and isomorphism: Recompute perfect groups
 ##
 gap> START_TEST("perfect.tst");
+
+# makeperfect.g uses IdGroup, which `gap --bare` does not load
+gap> LoadPackage("SmallGrp", false);
+true
 gap> Read(Filename(DirectoriesPackageLibrary("perfgrp","tst"),"makeperfect.g"));;
 gap> l:=Practice(1920);;
 gap> Length(l);
