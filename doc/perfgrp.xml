@@ -155,7 +155,7 @@ properties. We shall now list these additional symbols.
 <Mark>N</Mark>
 <Item>
   (for <Q>nonsplit</Q>) before  a  factor  indicates  that  <M>Q</M>  (or
-      possibly its covering group)  splits down as far at this factor but
+      possibly its covering group)  splits down as far as this factor but
       not over the factor itself.  So  <Q><M>Q f_1 N f_2</M></Q> means that
       the normal subgroup  <M>f_1 f_2</M>  of the group  has no complement but,
       modulo <M>f_2</M>, <M>f_1</M>, does have a complement.
