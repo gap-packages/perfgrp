@@ -51,7 +51,7 @@ Persons := [
     IsAuthor      := true,
     IsMaintainer  := false,
     Email         := "D.F.Holt@warwick.ac.uk",
-    WWWHome       := "https://homepages.warwick.ac.uk/~mareg/",
+    WWWHome       := "https://sites.google.com/view/derekholt/",
     Place         := "Coventry",
     Institution   := "University of Warwick",
   ),
